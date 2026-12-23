@@ -9,21 +9,11 @@ import { User } from "../../libs/auth";
 
 type Profile = typeof profileTable.$inferSelect;
 
-export async function getProfileById(
-  id: string,
-): Promise<NormalResponse<{ profile: Profile | null }>> {
-  try {
-    const profile = await db.query.profile.findFirst({
-      where: eq(profileTable.userId, id),
-    });
-    if (!profile) {
-      return { data: { profile: null }, message: "not found", status: 404 };
-    }
-    return { data: { profile }, message: "found", status: 200 };
-  } catch (error) {
-    console.log(error);
-    return { data: { profile: null }, message: "server error", status: 500 };
-  }
+export async function getProfileById(id: string) {
+  const profile = await db.query.profile.findFirst({
+    where: eq(profileTable.userId, id),
+  });
+  return profile ?? null;
 }
 
 export async function createProfile(

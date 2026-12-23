@@ -8,11 +8,11 @@ export const profileRoute = new Elysia({ prefix: "/profiles" })
   .get(
     "/:id",
     async ({ params: { id } }) => {
-      const result = await getProfileById(id);
-      return status(result.status, {
-        data: result.data,
-        message: result.message,
-      });
+      const profile = await getProfileById(id);
+      if (!profile) {
+        return status(404);
+      }
+      return { profile };
     },
     { params: t.Object({ id: t.String() }) },
   )
