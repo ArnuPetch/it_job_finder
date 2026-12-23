@@ -6,10 +6,18 @@
     "dev": "bun run --watch src/index.ts"
   },
   "dependencies": {
-    "elysia": "latest"
+    "@better-auth/drizzle-adapter": "^1.7.31",
+    "@elysiajs/cors": "^1.4.3",
+    "better-auth": "^1.7.31",
+    "drizzle-orm": "^0.45.4",
+    "drizzle-typebox": "^0.3.3",
+    "elysia": "latest",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
-    "bun-types": "latest"
+    "@types/pg": "^8.23.1",
+    "bun-types": "latest",
+    "drizzle-kit": "^0.31.11"
   },
   "module": "src/index.js"
 }
